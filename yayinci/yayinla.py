@@ -23,6 +23,8 @@ from decimal import Decimal
 from pathlib import Path
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ed25519  # noqa: E402
@@ -38,11 +40,16 @@ FIRST_MONTH = (2022, 1)
 DATA_DOMAIN = b"GIZA-VERI-V1\n"
 DATA_PUBLIC_KEY_HEX = "7500c00f1f5d443b80988986a13dcd57556f219d1b001395d8f8c2b86aac8baa"
 TIMEOUT = (15, 90)
+# Yalnız bağlantı kurulamazsa yeniden dener (istek EPİAŞ'a hiç ulaşmamıştır); beklemeler: 0, 10, 20, 40, 80 sn.
+# Yanlış şifre gibi yanıtlar yeniden denenmez.
+BAGLANTI_DENEME = Retry(total=None, connect=5, read=False, redirect=5, status=0, other=0,
+                        backoff_factor=5, allowed_methods=None)
 
 
 class Epias:
     def __init__(self, user: str, password: str):
         self.session = requests.Session()
+        self.session.mount("https://", HTTPAdapter(max_retries=BAGLANTI_DENEME))
         response = self.session.post(
             LOGIN_URL, data={"username": user, "password": password},
             headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "text/plain"}, timeout=TIMEOUT)
