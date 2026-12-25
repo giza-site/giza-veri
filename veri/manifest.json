@@ -121,8 +121,9 @@
   "veri/ptf/gunluk/2026-12-23.json": "1ec8cf0a5dedfc575488813194f8c329e85b13b668c42716fd7ce213e672f9c2",
   "veri/ptf/gunluk/2026-12-24.json": "02d57d20db29b8dc7d244d36ecded3fa7cea4eba8f2a5eac682d7af13bf2d40c",
   "veri/ptf/gunluk/2026-12-25.json": "448f2850e5adb7507a17a73524406a31b18401f7e1da2dbf28b2f53977c7b9e9",
+  "veri/ptf/gunluk/2026-12-26.json": "07e8cd64a1e5bc4e711f14a0202515c059258e1ebbf019e94e916700e714fe02",
   "veri/yekdem.json": "c737622f3a63c15fe2454be0fefd956343a7a1f76f287888a702f51b11add497"
  },
- "generated_at": "2026-12-24T22:55:48+03:00",
+ "generated_at": "2026-12-25T14:37:38+03:00",
  "schema": 1
 }
